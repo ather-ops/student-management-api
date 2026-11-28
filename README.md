@@ -1,19 +1,16 @@
 # Student Management API
 
-A RESTful API built using **FastAPI** for managing student records. This project was developed as a hands-on backend learning project to understand API development, request validation, CRUD operations, and REST architecture.
+A modular REST API built with **FastAPI** for managing students, teachers, and basic authentication.
 
 ## Features
 
-- Retrieve all students
-- Retrieve students by ID
-- Create new students
-- Update student records using PUT
-- Partially update records using PATCH
-- Delete students
-- Pydantic request validation
-- Response models
-- HTTP status codes and error handling
-- Interactive API documentation using Swagger UI
+- Student CRUD operations
+- Retrieve teachers and teacher details
+- Basic OAuth2 password-flow demonstration
+- Protected profile endpoint
+- Request validation using Pydantic
+- Modular architecture using routers and services
+- Interactive API documentation with Swagger UI
 
 ## Tech Stack
 
@@ -21,60 +18,91 @@ A RESTful API built using **FastAPI** for managing student records. This project
 - FastAPI
 - Pydantic
 - Uvicorn
+- OAuth2 utilities
+
+## Project Structure
+
+```text
+student-management-api/
+├── main.py
+├── schemas.py
+├── routers/
+│   ├── __init__.py
+│   ├── students.py
+│   ├── teachers.py
+│   └── auth.py
+├── services/
+│   └── student_service.py
+├── requirements.txt
+├── README.md
+├── LICENSE
+└── .gitignore
+```
+
+## Setup
+
+Clone the repository:
+
+```bash
+git clone https://github.com/ather-ops/student-management-api.git
+cd student-management-api
+```
+
+Create and activate a virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+Windows Git Bash:
+
+```bash
+source .venv/Scripts/activate
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Run the application:
+
+```bash
+python -m fastapi dev main.py
+```
 
 ## API Documentation
 
-Once the server is running:
+Open the interactive Swagger UI:
 
-- Swagger UI: http://127.0.0.1:8000/docs
-- ReDoc: http://127.0.0.1:8000/redoc
-
-## API Endpoints
-
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/` | Welcome message |
-| GET | `/students` | Retrieve all students |
-| GET | `/students/{student_id}` | Retrieve student by ID |
-| POST | `/students` | Create student |
-| PUT | `/students/{student_id}` | Update student |
-| PATCH | `/students/{student_id}` | Partially update student |
-| DELETE | `/students/{student_id}` | Delete student |
-
-## Example Request
-
-### Create Student
-
-```json
-{
-  "name": "Zara",
-  "department": "Artificial Intelligence",
-  "age": 22
-}
+```text
+http://127.0.0.1:8000/docs
 ```
 
-## Database
+## Authentication Demo
 
-Currently uses a temporary in-memory Python list. Data resets when the application restarts. Persistent database integration is planned for a future improvement.
+Demo credentials:
 
-## Learning Objectives
+- Username: `admin`
+- Password: `admin123`
 
-- REST API development
-- HTTP methods and status codes
-- Pydantic data validation
-- Request and response schemas
-- CRUD operations
-- Error handling
-- Backend application structure
+**Security note:** The authentication implementation is educational only. It uses a demo token and plain-text credentials. Do not use it in production.
+
+## Data Storage
+
+Student and teacher records currently use in-memory data. Records reset when the application restarts.
 
 ## Future Improvements
 
-- SQLite/PostgreSQL database integration
-- APIRouter modular architecture
-- Authentication and authorization
+- Database integration
+- Password hashing and JWT authentication
+- Role-based authorization
 - Automated API testing
-- Docker containerization
+- Docker deployment
 
----
+## Author
 
-Developed as part of my journey toward becoming an AI/ML Engineer and building production-ready AI applications.
+Ather
+
+Built as a hands-on FastAPI learning project.

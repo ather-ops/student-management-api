@@ -1,25 +1,29 @@
 from pydantic import BaseModel
 
-# Request model for students
-class Stduent(BaseModel):
-    name : str
-    department : str
-    age : int
 
-# Response Model for students
+# Request Model
+class Student(BaseModel):
+    name: str
+    department: str
+    age: int
+
+
+# Response Model
 class StudentResponse(BaseModel):
-    id : int
-    name : str
-    department : str
-    age : int
+    id: int
+    name: str
+    department: str
+    age: int
 
-# Response model for partail update
+
+# Partial Update Model
 class StudentUpdate(BaseModel):
-    name : str |None = None
-    department : str | None = None
-    age : int | None = None
+    name: str | None = None
+    department: str | None = None
+    age: int | None = None
 
-# Standard response for student operations
+
+# Standard API Response Model
 class StudentMessageResponse(BaseModel):
-    message : str
-    student : StudentResponse
+    message: str
+    student: StudentResponse
