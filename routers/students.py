@@ -73,7 +73,6 @@ def patch_student(student_id : int, updated_data : StudentUpdate):
 # DELETE : Deleting the student
 @router.delete("/{student_id}",response_model = StudentMessageResponse)
 def delete_student(student_id: int):
-
     deleted_student = student_service.delete_student(student_id)
 
     if deleted_student is None:
