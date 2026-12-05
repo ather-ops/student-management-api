@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#101827"/>
+      <stop offset="1" stop-color="#172b3a"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#45d6c5"/>
+      <stop offset="1" stop-color="#4b9eff"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <circle cx="1330" cy="170" r="260" fill="#45d6c5" opacity=".06"/>
+  <circle cx="220" cy="820" r="330" fill="#4b9eff" opacity=".06"/>
+  <rect x="112" y="116" width="1376" height="668" rx="34" fill="none" stroke="#ffffff" stroke-opacity=".12"/>
+  <text x="180" y="270" fill="#8da5b8" font-family="Arial, Helvetica, sans-serif" font-size="24" letter-spacing="7">FASTAPI • DOCKER • REST API</text>
+  <text x="180" y="390" fill="#f5f8fc" font-family="Arial, Helvetica, sans-serif" font-size="76" font-weight="700">Student Management</text>
+  <text x="180" y="480" fill="#f5f8fc" font-family="Arial, Helvetica, sans-serif" font-size="76" font-weight="700">API</text>
+  <rect x="180" y="548" width="110" height="7" rx="3.5" fill="url(#accent)"/>
+  <text x="180" y="620" fill="#b5c4d2" font-family="Arial, Helvetica, sans-serif" font-size="30">A clean, modular backend built with FastAPI.</text>
+  <g transform="translate(1120 315)">
+    <rect x="0" y="0" width="230" height="250" rx="24" fill="#ffffff" fill-opacity=".05" stroke="#ffffff" stroke-opacity=".18"/>
+    <rect x="36" y="42" width="158" height="20" rx="10" fill="url(#accent)" opacity=".95"/>
+    <rect x="36" y="92" width="158" height="12" rx="6" fill="#dbe8f4" opacity=".7"/>
+    <rect x="36" y="125" width="118" height="12" rx="6" fill="#dbe8f4" opacity=".35"/>
+    <rect x="36" y="170" width="158" height="42" rx="12" fill="#45d6c5" fill-opacity=".15" stroke="#45d6c5" stroke-opacity=".55"/>
+    <path d="M55 191h18l10 10 20-23" fill="none" stroke="#45d6c5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="116" y="198" fill="#dffcf8" font-family="Arial, Helvetica, sans-serif" font-size="15">API READY</text>
+  </g>
+  <text x="180" y="720" fill="#8da5b8" font-family="Arial, Helvetica, sans-serif" font-size="23">BY ATHER-OPS</text>
+</svg>
