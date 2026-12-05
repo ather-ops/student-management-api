@@ -1,6 +1,8 @@
 # Student Management API
 
-A modular REST API built with **FastAPI** for managing students, teachers, and basic authentication.
+A modular REST API built with **FastAPI** for managing students, teachers, and basic authentication. The project includes a Docker setup for running the API in a container.
+
+![Student Management API](assets/student-management-api-cover.svg)
 
 ## Features
 
@@ -11,14 +13,15 @@ A modular REST API built with **FastAPI** for managing students, teachers, and b
 - Request validation using Pydantic
 - Modular architecture using routers and services
 - Interactive API documentation with Swagger UI
+- Dockerized application
 
 ## Tech Stack
 
-- Python
+- Python 3.12
 - FastAPI
 - Pydantic
 - Uvicorn
-- OAuth2 utilities
+- Docker
 
 ## Project Structure
 
@@ -33,13 +36,15 @@ student-management-api/
 │   └── auth.py
 ├── services/
 │   └── student_service.py
+├── Dockerfile
+├── .dockerignore
 ├── requirements.txt
 ├── README.md
 ├── LICENSE
 └── .gitignore
 ```
 
-## Setup
+## Run Locally
 
 Clone the repository:
 
@@ -60,24 +65,51 @@ Windows Git Bash:
 source .venv/Scripts/activate
 ```
 
-Install dependencies:
+Install dependencies and start the development server:
 
 ```bash
 pip install -r requirements.txt
-```
-
-Run the application:
-
-```bash
 python -m fastapi dev main.py
 ```
 
-## API Documentation
+The API will be available at `http://127.0.0.1:8000`.
 
-Open the interactive Swagger UI:
+## Run with Docker
+
+Make sure Docker Desktop is running, then build the image from the project root:
+
+```bash
+docker build -t student-management-api .
+```
+
+Start the container:
+
+```bash
+docker run -d --name student-api -p 8000:8000 student-management-api
+```
+
+Open the API documentation at:
 
 ```text
-http://127.0.0.1:8000/docs
+http://localhost:8000/docs
+```
+
+Useful Docker commands:
+
+```bash
+docker ps
+docker logs student-api
+docker stop student-api
+docker start student-api
+docker rm -f student-api
+```
+
+To rebuild after changing the application:
+
+```bash
+docker rm -f student-api
+docker build -t student-management-api .
+docker run -d --name student-api -p 8000:8000 student-management-api
 ```
 
 ## Authentication Demo
@@ -87,22 +119,23 @@ Demo credentials:
 - Username: `admin`
 - Password: `admin123`
 
-**Security note:** The authentication implementation is educational only. It uses a demo token and plain-text credentials. Do not use it in production.
+**Security note:** Authentication is educational only. It uses a demo token and plain-text credentials. Do not use it in production.
 
 ## Data Storage
 
-Student and teacher records currently use in-memory data. Records reset when the application restarts.
+Student and teacher records currently use in-memory data. Records reset when the application restarts. A database is a planned improvement.
 
 ## Future Improvements
 
 - Database integration
-- Password hashing and JWT authentication
+- Password hashing and secure JWT authentication
 - Role-based authorization
 - Automated API testing
-- Docker deployment
+- Docker Compose
 
 ## Author
 
-Ather
+**Ather**  
+GitHub: [@ather-ops](https://github.com/ather-ops)
 
-Built as a hands-on FastAPI learning project.
+Built as a hands-on FastAPI and Docker learning project.
